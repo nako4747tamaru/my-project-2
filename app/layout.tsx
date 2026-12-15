@@ -44,8 +44,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-2111086731004371';
-
   return (
     <html lang="ja" suppressHydrationWarning className="dark">
       <head>
@@ -69,12 +67,6 @@ export default function RootLayout({
               })();
             `,
           }}
-        />
-        {/* Google AdSense 審査・配信コード */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
-          crossOrigin="anonymous"
         />
       </head>
       <body className="antialiased min-h-screen">

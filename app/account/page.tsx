@@ -1080,7 +1080,7 @@ function AccountContent() {
       </main>
 
       {/* フッター */}
-      <LegalFooter onOpenLegal={handleOpenLegal} showAd={false} />
+      <LegalFooter onOpenLegal={handleOpenLegal} />
 
       {/* 法務モーダル */}
       <LegalModal

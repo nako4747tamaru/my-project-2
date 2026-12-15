@@ -2,27 +2,21 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, Scale, FileText, CreditCard } from 'lucide-react';
+import { CreditCard } from 'lucide-react';
 import { LegalTab } from './LegalModal';
-import AdContainer from './AdContainer';
+import { RAKUTEN_AFFILIATE_DISCLOSURE } from '../../lib/affiliates';
 
 interface LegalFooterProps {
   onOpenLegal?: (tab: LegalTab) => void;
   className?: string;
-  /** フッター直上の広告表示枠を表示するかどうか (デフォルト: true) */
-  showAd?: boolean;
 }
 
 export default function LegalFooter({
   onOpenLegal,
   className = '',
-  showAd = true,
 }: LegalFooterProps) {
   return (
     <div className="w-full">
-      {/* 全ページ共通のフッター直上 広告コンテナ */}
-      {showAd && <AdContainer format="horizontal" className="!my-4" />}
-
       <footer className={`py-6 px-4 text-center text-xs text-slate-500 border-t border-slate-800/80 bg-[#0C101C] ${className}`}>
         <div className="max-w-md mx-auto space-y-3">
           {/* 法務・規約リンクリスト */}
@@ -91,10 +85,15 @@ export default function LegalFooter({
             </Link>
           </div>
 
-          {/* 免責ミニテキスト */}
-          <p className="text-[10px] text-slate-500 leading-relaxed max-w-sm mx-auto">
-            ※本サービスは心理学モデルに基づく自己分析支援ツールであり、医療行為・確定診断を行うものではありません。
-          </p>
+          {/* 免責・PR表記ミニテキスト */}
+          <div className="space-y-1 max-w-sm mx-auto">
+            <p className="text-[10px] text-slate-500 leading-relaxed">
+              ※本サービスは心理学モデルに基づく自己分析支援ツールであり、医療行為・確定診断を行うものではありません。
+            </p>
+            <p className="text-[10px] text-slate-500 leading-relaxed">
+              {RAKUTEN_AFFILIATE_DISCLOSURE}
+            </p>
+          </div>
 
           {/* コピーライト */}
           <p className="text-[10px] text-slate-600 font-mono">
