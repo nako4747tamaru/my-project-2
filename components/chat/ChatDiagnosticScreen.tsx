@@ -16,6 +16,7 @@ import { Answers } from '../../lib/personality';
 import OwlMascot from '../common/OwlMascot';
 import LegalModal, { LegalTab } from '../common/LegalModal';
 import LegalFooter from '../common/LegalFooter';
+import RakutenEventBanner from '../common/RakutenEventBanner';
 import ThemeToggle from '../theme/ThemeToggle';
 
 interface ChatDiagnosticScreenProps {
@@ -524,6 +525,9 @@ export default function ChatDiagnosticScreen({
           </form>
         </footer>
       )}
+
+      {/* 楽天アフィリエイト イベントバナー枠（ニックネーム入力欄の下部） */}
+      {!isStarted && <RakutenEventBanner className="my-3 px-4" />}
 
       {/* 初期画面での法務・規約フッター */}
       {!isStarted && <LegalFooter onOpenLegal={handleOpenLegal} />}

@@ -66,13 +66,30 @@ export default function RakutenAffiliateSection() {
             className="rounded-2xl bg-[#1F273D]/70 hover:bg-[#242D46]/80 border border-slate-700/60 p-4 transition-all duration-200 space-y-3 rakuten-item-card"
           >
             <div className="flex items-start gap-3">
-              <div
-                className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${getIconBoxClass(
-                  item.iconType
-                )}`}
-              >
-                {renderItemIcon(item.iconType)}
-              </div>
+              {item.imageUrl?.trim() ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-white/95 border border-slate-700/50 overflow-hidden shrink-0 flex items-center justify-center p-1 shadow-sm hover:opacity-95 transition-opacity rakuten-item-img-box"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="w-full h-full object-contain rounded-lg"
+                    loading="lazy"
+                  />
+                </a>
+              ) : (
+                <div
+                  className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${getIconBoxClass(
+                    item.iconType
+                  )}`}
+                >
+                  {renderItemIcon(item.iconType)}
+                </div>
+              )}
 
               <div className="flex-1 min-w-0 space-y-1">
                 <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700/60 rakuten-item-tag">

@@ -18,6 +18,7 @@ import {
 import OwlMascot from '../common/OwlMascot';
 import LegalFooter from '../common/LegalFooter';
 import LegalModal, { LegalTab } from '../common/LegalModal';
+import RakutenEventBanner from '../common/RakutenEventBanner';
 import TypeLandingSection from './TypeLandingSection';
 import MethodologySection from './MethodologySection';
 import FaqSection from './FaqSection';
@@ -210,6 +211,11 @@ export default function LandingView({
         {/* よくある質問（FAQ） */}
         <div className="w-full border-t border-slate-800/80 pt-6">
           <FaqSection />
+        </div>
+
+        {/* 楽天アフィリエイト イベントバナー枠 */}
+        <div className="w-full px-4">
+          <RakutenEventBanner />
         </div>
       </main>
 

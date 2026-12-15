@@ -44,6 +44,7 @@ import TypeAnimalIcon from './TypeAnimalIcon';
 import DistortionRadarChart from './DistortionRadarChart';
 import LegalModal, { LegalTab } from '../common/LegalModal';
 import LegalFooter from '../common/LegalFooter';
+import RakutenEventBanner from '../common/RakutenEventBanner';
 import RakutenAffiliateSection from './RakutenAffiliateSection';
 import ComingSoonSection from './ComingSoonSection';
 import ThemeToggle from '../theme/ThemeToggle';
@@ -1571,6 +1572,8 @@ ${shareUrl}
             </div>
           </div>
         </div>
+        {/* 楽天アフィリエイト イベントバナー枠（診断結果画面の最下部・フッターの上） */}
+        <RakutenEventBanner className="pt-2" />
       </main>
 
       {/* 法務・規約フッター */}

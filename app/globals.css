@@ -974,9 +974,28 @@ html.light .rakuten-item-title {
 html.light .rakuten-item-desc {
   color: #4B5563 !important;
 }
+html.light .rakuten-item-img-box {
+  background-color: #FFFFFF !important;
+  border-color: #FBCFE8 !important;
+}
 html.light .rakuten-cta-btn,
 html.light .rakuten-cta-btn * {
   color: #FFFFFF !important;
+}
+
+/* 楽天イベントバナー枠 ライトモード対応 */
+html.light .rakuten-event-banner-box {
+  background-color: #FFFDF9 !important;
+  border-color: #FBCFE8 !important;
+  box-shadow: 0 4px 16px -2px rgba(244, 114, 182, 0.14) !important;
+}
+html.light .rakuten-event-banner-pr {
+  background-color: #FCE7F3 !important;
+  border-color: #FBCFE8 !important;
+  color: #9D174D !important;
+}
+html.light .rakuten-event-banner-label {
+  color: #6B7280 !important;
 }
 
 /* アニメーション & 印刷 */
