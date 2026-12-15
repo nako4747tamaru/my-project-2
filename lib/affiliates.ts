@@ -7,12 +7,12 @@ export interface RakutenAffiliateItem {
   url: string;
   /** 楽天公式商品画像URL（設定すると商品カード内に画像を表示します） */
   imageUrl?: string;
-  iconType: 'aroma' | 'eyemask' | 'wear';
+  iconType: 'warm' | 'roomwear' | 'aroma' | 'eyemask' | 'wear';
 }
 
 export type RakutenBannerItem = {
   id: string;
-  label: string; // 管理用メモ（例: '楽天モバイル常設'、'楽天スーパーSALE'）
+  label: string; // 管理用メモ（例: '楽天モバイル常設枠'、'楽天スーパーSALE'）
   html: string; // 楽天アフィリエイト「ツールを使う > アフィリエイトバナー」から発行した公式HTMLソース
   enabled: boolean;
   startDate?: string; // ISO日時（任意。指定時はこの日時以降に表示）
@@ -27,20 +27,10 @@ export type RakutenBannerItem = {
 export const RAKUTEN_BANNERS: RakutenBannerItem[] = [
   {
     id: 'rakuten-mobile-base',
-    label: '楽天モバイル（ベース常設枠）',
-    html: '', // 後から楽天モバイルの公式バナーHTMLを貼る
-    enabled: false,
+    label: '楽天モバイル常設枠',
+    html: '<a href="https://hb.afl.rakuten.co.jp/hsc/5aef5b7d.2fe08628.5aef57aa.defcd727/?link_type=pict&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MjM3Nzg5NSwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:420px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#BF0000 0%,#E6006B 100%);color:#ffffff;text-decoration:none;box-shadow:0 4px 12px rgba(230,0,107,0.28);word-wrap:break-word;"><span style="text-align:left;"><span style="display:inline-block;font-size:10px;font-weight:700;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:9999px;margin-bottom:4px;color:#ffffff;">楽天モバイル</span><span style="display:block;font-size:13px;font-weight:800;line-height:1.35;color:#ffffff;">Rakuten最強プランをチェック</span><span style="display:block;font-size:11px;opacity:0.92;margin-top:2px;color:#ffffff;">データ無制限・おトクなキャンペーン実施中</span></span><span style="flex-shrink:0;background:#ffffff;color:#BF0000;font-size:11px;font-weight:800;padding:7px 12px;border-radius:9999px;white-space:nowrap;">詳細を見る ›</span></a>',
+    enabled: true,
   },
-  // セール時はここに startDate / endDate 付きでオブジェクトを追加するだけで自動スライド対象になる
-  // 例:
-  // {
-  //   id: 'rakuten-super-sale-202612',
-  //   label: '楽天スーパーSALE',
-  //   html: '<a href="...">...</a>',
-  //   enabled: true,
-  //   startDate: '2026-12-04T20:00:00+09:00',
-  //   endDate: '2026-12-11T01:59:59+09:00',
-  // },
 ];
 
 /**
@@ -70,14 +60,37 @@ export function getActiveRakutenBanners(now: Date = new Date()): RakutenBannerIt
 }
 
 /**
- * 楽天アフィリエイト おすすめセルフケアアイテム設定
- * ※ 表示順：香りケア → 目元ケア → 休養ウェア
- * ※ 楽天アフィリエイトのリンクURLや商品画像URLを差し替える場合は、下記を書き換えてください。
+ * 楽天アフィリエイト おすすめセルフケア・温活アイテム設定（計5商品）
+ * ※ 表示順：アイキャッチ温活・部屋着2点 → 香りケア → 目元ケア → 休養ウェア
  */
 export const RAKUTEN_AFFILIATE_DISCLOSURE =
   '※当サイトは楽天アフィリエイト等のアフィリエイトプログラムに参加しています（PR）';
 
 export const RAKUTEN_RECOMMENDED_ITEMS: RakutenAffiliateItem[] = [
+  {
+    id: 'darkangel-warm-pants',
+    tag: '温活・冷え対策',
+    title: 'Dark Angel 元祖裏起毛パンツ（極暖・冷え対策）',
+    description:
+      '冬の冷えは心身のストレスや睡眠の質低下の大敵。自宅でのリラックスタイムや就寝前の冷え対策に人気の裏起毛ルームパンツです。',
+    buttonText: '楽天市場で見る',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/5aef50e7.855b5f0d.5aef50e8.652f889f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdarkangel%2Fto2309-3814%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    imageUrl:
+      'https://hbb.afl.rakuten.co.jp/hgb/5aef50e7.855b5f0d.5aef50e8.652f889f/?me_id=1224379&item_id=10036257&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdarkangel%2Fcabinet%2F12863863%2F14326421%2F3814-main-261210-2.jpg%3F_ex%3D240x240&s=240x240&t=pict',
+    iconType: 'warm',
+  },
+  {
+    id: 'darkangel-warm-onepiece',
+    tag: 'ゆったり部屋着',
+    title: 'Dark Angel 裏起毛Aラインルームワンピース',
+    description:
+      '締め付け感のないゆったりシルエットで心も体もリラックス。寒い季節のおうち時間を快適に過ごすあったかウェアです。',
+    buttonText: '楽天市場で見る',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/5aef50e7.855b5f0d.5aef50e8.652f889f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdarkangel%2Fop2210-3398v1%2F&link_type=pict&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJwaWN0Iiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MCwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    imageUrl:
+      'https://hbb.afl.rakuten.co.jp/hgb/5aef50e7.855b5f0d.5aef50e8.652f889f/?me_id=1224379&item_id=10035762&pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fdarkangel%2Fcabinet%2F12863863%2F11%2F14199245%2F3398v1-main-261112.jpg%3F_ex%3D240x240&s=240x240&t=pict',
+    iconType: 'roomwear',
+  },
   {
     id: 'aroma-stress-spray',
     tag: '香りケア',

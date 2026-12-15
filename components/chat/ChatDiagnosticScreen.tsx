@@ -16,7 +16,7 @@ import { Answers } from '../../lib/personality';
 import OwlMascot from '../common/OwlMascot';
 import LegalModal, { LegalTab } from '../common/LegalModal';
 import LegalFooter from '../common/LegalFooter';
-import RakutenEventBanner from '../common/RakutenEventBanner';
+import RakutenBannerCarousel from '../common/RakutenBannerCarousel';
 import ThemeToggle from '../theme/ThemeToggle';
 
 interface ChatDiagnosticScreenProps {
@@ -478,6 +478,13 @@ export default function ChatDiagnosticScreen({
         <div ref={chatEndRef} />
       </main>
 
+      {/* --- 診断中画面（1〜100問）の下部 楽天アフィリエイトバナー枠 --- */}
+      {isStarted && (
+        <div className="w-full px-4 pb-6 pt-2">
+          <RakutenBannerCarousel />
+        </div>
+      )}
+
       {/* --- 下部入力エリア（初期ニックネーム入力時のみ表示） --- */}
       {!isStarted && (
         <footer className="sticky bottom-0 bg-[#0C101C]/95 backdrop-blur-md border-t border-slate-800/80 px-4 py-3">
@@ -526,8 +533,12 @@ export default function ChatDiagnosticScreen({
         </footer>
       )}
 
-      {/* 楽天アフィリエイト イベントバナー枠（ニックネーム入力欄の下部） */}
-      {!isStarted && <RakutenEventBanner className="my-3 px-4" />}
+      {/* ニックネーム入力画面の下部 楽天アフィリエイトバナー枠 */}
+      {!isStarted && (
+        <div className="w-full px-4 my-3">
+          <RakutenBannerCarousel />
+        </div>
+      )}
 
       {/* 初期画面での法務・規約フッター */}
       {!isStarted && <LegalFooter onOpenLegal={handleOpenLegal} />}

@@ -1013,6 +1013,15 @@ html.light .rakuten-carousel-dot-active {
   background-color: #E11D48 !important;
 }
 
+/* カルーセル用スクロールバー非表示 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* アニメーション & 印刷 */
 @keyframes fadeIn {
   from {

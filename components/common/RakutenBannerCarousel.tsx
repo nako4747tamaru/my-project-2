@@ -1,30 +1,30 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getActiveRakutenBanners, RakutenBannerItem } from '../../lib/affiliates';
 
-interface RakutenEventBannerProps {
+interface RakutenBannerCarouselProps {
   className?: string;
   /** 自動スライド間隔（ミリ秒・デフォルト5秒） */
   autoSlideIntervalMs?: number;
 }
 
 /**
- * 楽天アフィリエイト 自動スライドカルーセル＆最下部バナー枠
+ * 楽天アフィリエイト 最下部バナー枠（自動スライドカルーセル＆期限切れ自動非表示対応）
  * - lib/affiliates.ts の RAKUTEN_BANNERS から現在有効（enabled: true かつ期間内）なバナーを自動抽出
  * - 0件: 何も描画せず非表示
- * - 1件: ベース常設枠としてシンプルに1枚表示
- * - 2件以上: 自動スライドカルーセル＋インジケーター＆手動切替対応（ホバー中は自動停止）
- * - 期間終了（endDate超過）したバナーはクライアント上で自動除外され、放置でもベース枠へ戻ります
+ * - 1件: 1枚固定で中央寄せ・はみ出し防止・高さ制限（max-h-40）・PR表記付き
+ * - 2件以上: 5秒ごと自動スライド＋手動スワイプ・左右ボタン・ドット切替対応
  */
-export default function RakutenEventBanner({
+export default function RakutenBannerCarousel({
   className = '',
   autoSlideIntervalMs = 5000,
-}: RakutenEventBannerProps) {
+}: RakutenBannerCarouselProps) {
   const [activeBanners, setActiveBanners] = useState<RakutenBannerItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const refreshActiveBanners = useCallback(() => {
     const valid = getActiveRakutenBanners(new Date());
@@ -39,7 +39,7 @@ export default function RakutenEventBanner({
     return () => clearInterval(expirationTimer);
   }, [refreshActiveBanners]);
 
-  // 複数バナーがある場合のみ自動スライド
+  // 複数バナーがある場合のみ5秒ごとに自動スライド
   useEffect(() => {
     if (activeBanners.length <= 1 || isPaused) return;
     const slideTimer = setInterval(() => {
@@ -64,14 +64,34 @@ export default function RakutenEventBanner({
     setCurrentIndex((prev) => (prev + 1) % activeBanners.length);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    setIsPaused(false);
+    if (!hasMultiple || touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 40) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
   return (
     <aside
       aria-label="楽天市場おすすめキャンペーン（PR）"
       className={`no-print w-full max-w-md mx-auto ${className}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={() => setIsPaused(true)}
-      onTouchEnd={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div className="rounded-2xl bg-[#141A29]/80 border border-slate-800/80 p-3 shadow-md space-y-2 text-center rakuten-event-banner-box">
         {/* PR表記ヘッダー */}
@@ -107,14 +127,14 @@ export default function RakutenEventBanner({
           )}
         </div>
 
-        {/* 公式バナーHTML表示エリア（レスポンシブ・はみ出し防止） */}
+        {/* 公式バナーHTML表示エリア（中央寄せ・はみ出し防止・高さ制限 max-h-40） */}
         <div
           key={currentBanner.id}
-          className="w-full overflow-hidden flex justify-center animate-fadeIn [&_a]:inline-block [&_a]:max-w-full [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-xl [&_img]:mx-auto [&_img]:block"
+          className="w-full overflow-hidden flex justify-center items-center animate-fadeIn [&_a]:inline-flex [&_a]:justify-center [&_a]:max-w-full [&_img]:max-w-full [&_img]:max-h-40 [&_img]:w-auto [&_img]:h-auto [&_img]:object-contain [&_img]:rounded-xl [&_img]:mx-auto [&_img]:block"
           dangerouslySetInnerHTML={{ __html: currentBanner.html }}
         />
 
-        {/* カルーセルインジケーター（複数バナー時のみ） */}
+        {/* ドットインジケーター（複数バナー時のみ） */}
         {hasMultiple && (
           <div className="flex items-center justify-center gap-1.5 pt-0.5" role="tablist" aria-label="バナー切り替え">
             {activeBanners.map((banner, idx) => {
