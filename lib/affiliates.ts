@@ -10,25 +10,64 @@ export interface RakutenAffiliateItem {
   iconType: 'aroma' | 'eyemask' | 'wear';
 }
 
-export interface RakutenEventBannerConfig {
-  /** バナーを表示するかどうか（HTMLまたはURL設定後に true へ変更） */
+export type RakutenBannerItem = {
+  id: string;
+  label: string; // 管理用メモ（例: '楽天モバイル常設'、'楽天スーパーSALE'）
+  html: string; // 楽天アフィリエイト「ツールを使う > アフィリエイトバナー」から発行した公式HTMLソース
   enabled: boolean;
-  /** 楽天アフィリエイトの「アフィリエイトバナー」からコピーしたHTMLソース */
-  html: string;
-  /** HTMLの代わりに画像URL＋リンクURLで指定したい場合用（任意） */
-  imageUrl?: string;
-  linkUrl?: string;
-  alt?: string;
-}
+  startDate?: string; // ISO日時（任意。指定時はこの日時以降に表示）
+  endDate?: string; // ISO日時（任意。指定時はこの日時を過ぎると自動で非表示になりベース枠に戻る）
+};
 
 /**
- * 楽天アフィリエイト 公式イベントバナー設定（楽天スーパーSALE・お買い物マラソン等）
- * ※ バナーHTMLを貼り付けて enabled: true にすると、トップ画面・診断結果画面のバナー枠に表示されます。
+ * 楽天アフィリエイト 公式バナー配列（自動スライド＋期限切れ自動非表示対応）
+ * - 常設ベース枠（startDate / endDate 未指定）をベースにし、セール時のみ期間指定付きオブジェクトを追加することで
+ *   セール期間中は自動スライド表示、期間終了後は自動でベース枠へ切り戻ります。
  */
-export const RAKUTEN_EVENT_BANNER: RakutenEventBannerConfig = {
-  enabled: false, // バナーHTMLを設定したら true に切り替える
-  html: '', // 楽天アフィリエイトの「アフィリエイトバナー」からコピーしたHTMLソースをここに貼る
-};
+export const RAKUTEN_BANNERS: RakutenBannerItem[] = [
+  {
+    id: 'rakuten-mobile-base',
+    label: '楽天モバイル（ベース常設枠）',
+    html: '', // 後から楽天モバイルの公式バナーHTMLを貼る
+    enabled: false,
+  },
+  // セール時はここに startDate / endDate 付きでオブジェクトを追加するだけで自動スライド対象になる
+  // 例:
+  // {
+  //   id: 'rakuten-super-sale-202612',
+  //   label: '楽天スーパーSALE',
+  //   html: '<a href="...">...</a>',
+  //   enabled: true,
+  //   startDate: '2026-12-04T20:00:00+09:00',
+  //   endDate: '2026-12-11T01:59:59+09:00',
+  // },
+];
+
+/**
+ * 現在時刻において表示対象となる有効な楽天バナー一覧を抽出する
+ */
+export function getActiveRakutenBanners(now: Date = new Date()): RakutenBannerItem[] {
+  const nowMs = now.getTime();
+  return RAKUTEN_BANNERS.filter((item) => {
+    if (!item.enabled || !item.html.trim()) return false;
+
+    if (item.startDate) {
+      const startMs = Date.parse(item.startDate);
+      if (!Number.isNaN(startMs) && nowMs < startMs) {
+        return false;
+      }
+    }
+
+    if (item.endDate) {
+      const endMs = Date.parse(item.endDate);
+      if (!Number.isNaN(endMs) && nowMs > endMs) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+}
 
 /**
  * 楽天アフィリエイト おすすめセルフケアアイテム設定

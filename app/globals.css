@@ -997,6 +997,21 @@ html.light .rakuten-event-banner-pr {
 html.light .rakuten-event-banner-label {
   color: #6B7280 !important;
 }
+html.light .rakuten-carousel-nav-btn {
+  background-color: #FFF0F5 !important;
+  border-color: #FBCFE8 !important;
+  color: #9D174D !important;
+}
+html.light .rakuten-carousel-nav-btn:hover {
+  background-color: #FCE7F3 !important;
+  color: #831843 !important;
+}
+html.light .rakuten-carousel-dot {
+  background-color: #FBCFE8 !important;
+}
+html.light .rakuten-carousel-dot-active {
+  background-color: #E11D48 !important;
+}
 
 /* アニメーション & 印刷 */
 @keyframes fadeIn {
