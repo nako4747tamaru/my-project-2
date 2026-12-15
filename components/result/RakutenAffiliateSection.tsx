@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { BookOpen, Compass, Moon, ExternalLink, ShoppingBag } from 'lucide-react';
+import { Leaf, Moon, Sparkles, ExternalLink, ShoppingBag } from 'lucide-react';
 import {
   RAKUTEN_RECOMMENDED_ITEMS,
   RAKUTEN_AFFILIATE_DISCLOSURE,
@@ -10,22 +10,22 @@ import {
 
 function renderItemIcon(iconType: RakutenAffiliateItem['iconType']) {
   switch (iconType) {
-    case 'cbt':
-      return <BookOpen className="w-4 h-4 text-rose-300 rakuten-icon-cbt" />;
-    case 'guide':
-      return <Compass className="w-4 h-4 text-indigo-300 rakuten-icon-guide" />;
-    case 'relax':
-      return <Moon className="w-4 h-4 text-amber-300 rakuten-icon-relax" />;
+    case 'aroma':
+      return <Leaf className="w-4 h-4 text-rose-300 rakuten-icon-cbt" />;
+    case 'eyemask':
+      return <Moon className="w-4 h-4 text-indigo-300 rakuten-icon-guide" />;
+    case 'wear':
+      return <Sparkles className="w-4 h-4 text-amber-300 rakuten-icon-relax" />;
   }
 }
 
 function getIconBoxClass(iconType: RakutenAffiliateItem['iconType']) {
   switch (iconType) {
-    case 'cbt':
+    case 'aroma':
       return 'bg-rose-500/15 border-rose-400/30 rakuten-icon-box-cbt';
-    case 'guide':
+    case 'eyemask':
       return 'bg-indigo-500/15 border-indigo-400/30 rakuten-icon-box-guide';
-    case 'relax':
+    case 'wear':
       return 'bg-amber-500/15 border-amber-400/30 rakuten-icon-box-relax';
   }
 }

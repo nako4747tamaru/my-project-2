@@ -5,11 +5,12 @@ export interface RakutenAffiliateItem {
   description: string;
   buttonText: string;
   url: string;
-  iconType: 'cbt' | 'guide' | 'relax';
+  iconType: 'aroma' | 'eyemask' | 'wear';
 }
 
 /**
- * 楽天アフィリエイト おすすめ書籍・セルフケアアイテム設定
+ * 楽天アフィリエイト おすすめセルフケアアイテム設定
+ * ※ 表示順：香りケア → 目元ケア → 休養ウェア
  * ※ 楽天アフィリエイトのリンクURLを差し替える場合は、下記の url 項目を書き換えてください。
  */
 export const RAKUTEN_AFFILIATE_DISCLOSURE =
@@ -17,30 +18,33 @@ export const RAKUTEN_AFFILIATE_DISCLOSURE =
 
 export const RAKUTEN_RECOMMENDED_ITEMS: RakutenAffiliateItem[] = [
   {
-    id: 'cbt-workbook',
-    tag: 'おすすめ書籍',
-    title: '思考の癖を整える認知行動療法入門',
-    description: '自分の思考パターンを客観視し、日々のストレスを軽くする実践ワークブック',
+    id: 'aroma-stress-spray',
+    tag: '香りケア',
+    title: '天然アロマ ストレスケアスプレー 選べる2点セット',
+    description:
+      '日中の気分転換と就寝前のリラックスを香りで切り替え。自分のタイプや気分に合わせて好きな2種類を選べる天然精油100%のアロマスプレーセットです。',
     buttonText: '楽天市場で見る',
-    url: 'https://a.r10.to/placeholder1',
-    iconType: 'cbt',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/5aef0793.cebca289.5aef0794.25173275/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faromaspray%2Fsp-stress-set%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    iconType: 'aroma',
   },
   {
-    id: 'mbti-guide',
-    tag: '性格分析ガイド',
-    title: '16タイプ性格診断 徹底解説ガイド',
-    description: '強み・弱みや対人関係の傾向をさらに深く理解したい方へ',
+    id: 'nerugoo-hot-eyemask',
+    tag: '目元ケア',
+    title: 'nerugoo 充電式ホットアイマスク（シルク素材）',
+    description:
+      '考えすぎて頭や目が疲れた夜に。繰り返し使えるUSB充電式＆30分オートオフ機能付きで、目元をじんわり温めながらそのまま深く眠れます。',
     buttonText: '楽天市場で見る',
-    url: 'https://a.r10.to/placeholder2',
-    iconType: 'guide',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/5aeee6c1.41a7a11e.5aeee6c2.bcb1fd9a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsalua-eyemaskstore%2F10000000%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    iconType: 'eyemask',
   },
   {
-    id: 'relax-care',
-    tag: 'セルフケア',
-    title: '心と体をゆるめるリラックス・快眠ケア',
-    description: '考えすぎて疲れた夜に。手軽に取り入れられるセルフケアアイテム',
+    id: 'venex-recovery-wear',
+    tag: '休養ウェア',
+    title: 'VENEX（ベネクス）リカバリーウェア コンフォートポンチ 上下セット',
+    description:
+      '休養専用ウェアの定番モデル（男女兼用）。特殊繊維が自宅でのリラックスタイムや睡眠環境をサポートし、心身のオン・オフをしっかり切り替えます。',
     buttonText: '楽天市場で見る',
-    url: 'https://a.r10.to/placeholder3',
-    iconType: 'relax',
+    url: 'https://hb.afl.rakuten.co.jp/ichiba/5aef011c.ca3e5b18.5aef011d.6767c6b9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fvenex-j%2F8660%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9',
+    iconType: 'wear',
   },
 ];
