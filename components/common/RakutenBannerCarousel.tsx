@@ -11,11 +11,12 @@ interface RakutenBannerCarouselProps {
 }
 
 /**
- * 楽天アフィリエイト 最下部バナー枠（自動スライドカルーセル＆期限切れ自動非表示対応）
+ * 楽天アフィリエイト 画面下部常時固定（fixed）バナー枠
  * - lib/affiliates.ts の RAKUTEN_BANNERS から現在有効（enabled: true かつ期間内）なバナーを自動抽出
  * - 0件: 何も描画せず非表示
- * - 1件: 1枚固定で中央寄せ・はみ出し防止・高さ制限（max-h-40）・PR表記付き
+ * - 1件: 1枚固定で中央寄せ・はみ出し防止・高さ上限（最大72px〜84px）・PR表記付き
  * - 2件以上: 5秒ごと自動スライド＋手動スワイプ・左右ボタン・ドット切替対応
+ * - スクロール／フリックしても画面最下部に張り付いて常時表示されます
  */
 export default function RakutenBannerCarousel({
   className = '',
@@ -87,76 +88,73 @@ export default function RakutenBannerCarousel({
   return (
     <aside
       aria-label="楽天市場おすすめキャンペーン（PR）"
-      className={`no-print w-full max-w-md mx-auto ${className}`}
+      className={`no-print fixed bottom-0 inset-x-0 z-40 bg-[#0C101C]/95 backdrop-blur-md border-t border-slate-800/80 shadow-[0_-6px_24px_rgba(0,0,0,0.35)] rakuten-fixed-bar ${className}`}
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="rounded-2xl bg-[#141A29]/80 border border-slate-800/80 p-3 shadow-md space-y-2 text-center rakuten-event-banner-box">
-        {/* PR表記ヘッダー */}
-        <div className="flex items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-1.5">
-            <span className="inline-block text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700/70 tracking-wider rakuten-event-banner-pr">
+      <div className="max-w-md mx-auto px-3 py-1.5 space-y-1">
+        {/* コンパクトPRヘッダー（複数時はドット・前後ボタンも同一行に集約して高さを節約） */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-300 border border-slate-700/70 leading-none tracking-wider shrink-0 rakuten-event-banner-pr">
               PR
             </span>
-            <span className="text-[10px] text-slate-400 truncate rakuten-event-banner-label">
+            <span className="text-[10px] text-slate-400 truncate leading-none rakuten-event-banner-label">
               {currentBanner.label || '楽天市場キャンペーン'}
             </span>
           </div>
 
           {hasMultiple && (
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1" role="tablist" aria-label="バナー切り替え">
+                {activeBanners.map((banner, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <button
+                      key={banner.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`${banner.label} を表示`}
+                      onClick={() => setCurrentIndex(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'w-4 bg-rose-400 rakuten-carousel-dot-active'
+                          : 'w-1.5 bg-slate-600 hover:bg-slate-400 rakuten-carousel-dot'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="前のバナー"
-                className="w-6 h-6 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 flex items-center justify-center transition-colors cursor-pointer rakuten-carousel-nav-btn"
+                className="w-5 h-5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 flex items-center justify-center transition-colors cursor-pointer rakuten-carousel-nav-btn"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-3 h-3" />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
                 aria-label="次のバナー"
-                className="w-6 h-6 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 flex items-center justify-center transition-colors cursor-pointer rakuten-carousel-nav-btn"
+                className="w-5 h-5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/60 flex items-center justify-center transition-colors cursor-pointer rakuten-carousel-nav-btn"
               >
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3 h-3" />
               </button>
             </div>
           )}
         </div>
 
-        {/* 公式バナーHTML表示エリア（中央寄せ・はみ出し防止・高さ制限 max-h-40） */}
+        {/* 公式バナーHTML表示エリア（中央寄せ・はみ出し防止・高さ上限 72px〜84px） */}
         <div
           key={currentBanner.id}
-          className="w-full overflow-hidden flex justify-center items-center animate-fadeIn [&_a]:inline-flex [&_a]:justify-center [&_a]:max-w-full [&_img]:max-w-full [&_img]:max-h-40 [&_img]:w-auto [&_img]:h-auto [&_img]:object-contain [&_img]:rounded-xl [&_img]:mx-auto [&_img]:block"
+          className="w-full min-h-[62px] max-h-[76px] sm:min-h-[70px] sm:max-h-[84px] overflow-hidden flex justify-center items-center animate-fadeIn [&_a]:inline-flex [&_a]:justify-center [&_a]:items-center [&_a]:max-w-full [&_a]:max-h-[72px] sm:[&_a]:max-h-[80px] [&_img]:max-w-full [&_img]:max-h-[70px] sm:[&_img]:max-h-[80px] [&_img]:w-auto [&_img]:h-auto [&_img]:object-contain [&_img]:rounded-lg [&_img]:mx-auto [&_img]:block"
           dangerouslySetInnerHTML={{ __html: currentBanner.html }}
         />
-
-        {/* ドットインジケーター（複数バナー時のみ） */}
-        {hasMultiple && (
-          <div className="flex items-center justify-center gap-1.5 pt-0.5" role="tablist" aria-label="バナー切り替え">
-            {activeBanners.map((banner, idx) => {
-              const isActive = idx === safeIndex;
-              return (
-                <button
-                  key={banner.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`${banner.label} を表示`}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'w-5 bg-rose-400 rakuten-carousel-dot-active'
-                      : 'w-1.5 bg-slate-600 hover:bg-slate-400 rakuten-carousel-dot'
-                  }`}
-                />
-              );
-            })}
-          </div>
-        )}
       </div>
     </aside>
   );

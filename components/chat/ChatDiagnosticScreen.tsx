@@ -281,7 +281,7 @@ export default function ChatDiagnosticScreen({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0C101C] text-slate-100 flex flex-col font-sans selection:bg-purple-900 selection:text-purple-200">
+    <div className="min-h-screen bg-[#0C101C] text-slate-100 flex flex-col font-sans pb-28 selection:bg-purple-900 selection:text-purple-200">
       {/* --- ヘッダー (Screenshot 1 & 2参照) --- */}
       <header className="sticky top-0 z-40 bg-[#0C101C]/95 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
         <div className="max-w-md mx-auto flex items-center justify-between">
@@ -478,16 +478,9 @@ export default function ChatDiagnosticScreen({
         <div ref={chatEndRef} />
       </main>
 
-      {/* --- 診断中画面（1〜100問）の下部 楽天アフィリエイトバナー枠 --- */}
-      {isStarted && (
-        <div className="w-full px-4 pb-6 pt-2">
-          <RakutenBannerCarousel />
-        </div>
-      )}
-
-      {/* --- 下部入力エリア（初期ニックネーム入力時のみ表示） --- */}
+      {/* --- 下部入力エリア（初期ニックネーム入力時のみ表示・固定バナーの上に配置） --- */}
       {!isStarted && (
-        <footer className="sticky bottom-0 bg-[#0C101C]/95 backdrop-blur-md border-t border-slate-800/80 px-4 py-3">
+        <footer className="sticky bottom-[88px] sm:bottom-[96px] z-30 bg-[#0C101C]/95 backdrop-blur-md border-t border-slate-800/80 px-4 py-3">
           <form
             onSubmit={handleSendNickname}
             className="max-w-md mx-auto space-y-2"
@@ -533,15 +526,11 @@ export default function ChatDiagnosticScreen({
         </footer>
       )}
 
-      {/* ニックネーム入力画面の下部 楽天アフィリエイトバナー枠 */}
-      {!isStarted && (
-        <div className="w-full px-4 my-3">
-          <RakutenBannerCarousel />
-        </div>
-      )}
-
       {/* 初期画面での法務・規約フッター */}
       {!isStarted && <LegalFooter onOpenLegal={handleOpenLegal} />}
+
+      {/* 画面下部常時固定 楽天アフィリエイトバナー枠（ニックネーム画面・質問回答中すべてで固定表示） */}
+      <RakutenBannerCarousel />
 
       {/* 法務・規約モーダル */}
       <LegalModal

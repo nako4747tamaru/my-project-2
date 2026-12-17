@@ -148,13 +148,13 @@ export default function RakutenAffiliateSection({ className = '' }: RakutenAffil
             <div key={item.id} className="w-full shrink-0 snap-center px-1">
               <div className="h-full rounded-2xl bg-[#1F273D]/70 hover:bg-[#242D46]/80 border border-slate-700/60 p-4 transition-all duration-200 flex flex-col justify-between gap-3.5 rakuten-item-card">
                 {hasImage ? (
-                  /* 商品画像あり（アイキャッチ大サイズ表示・タップでリンク遷移） */
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-3.5">
+                  /* 商品画像あり（一回り大きく見やすい表示・タップでリンク遷移） */
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="w-40 h-40 sm:w-32 sm:h-32 rounded-2xl bg-white border border-slate-700/50 overflow-hidden shrink-0 flex items-center justify-center p-1.5 shadow-md hover:opacity-95 transition-transform hover:scale-[1.02] rakuten-item-img-box"
+                      className="w-full max-w-[260px] aspect-[4/3] sm:w-44 sm:h-44 sm:aspect-square rounded-2xl bg-white border border-slate-700/50 overflow-hidden shrink-0 flex items-center justify-center p-2 shadow-md hover:opacity-95 transition-transform hover:scale-[1.02] rakuten-item-img-box"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

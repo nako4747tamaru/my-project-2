@@ -984,6 +984,11 @@ html.light .rakuten-cta-btn * {
 }
 
 /* 楽天イベントバナー枠 ライトモード対応 */
+html.light .rakuten-fixed-bar {
+  background-color: rgba(255, 253, 249, 0.96) !important;
+  border-color: #FBCFE8 !important;
+  box-shadow: 0 -4px 20px -2px rgba(244, 114, 182, 0.18) !important;
+}
 html.light .rakuten-event-banner-box {
   background-color: #FFFDF9 !important;
   border-color: #FBCFE8 !important;

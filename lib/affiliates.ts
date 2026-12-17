@@ -26,9 +26,15 @@ export type RakutenBannerItem = {
  */
 export const RAKUTEN_BANNERS: RakutenBannerItem[] = [
   {
+    id: 'rakuten-travel-base',
+    label: '楽天トラベル常設枠',
+    html: '<a href="https://hb.afl.rakuten.co.jp/hsc/5aef57ee.6546fca5.5aef57aa.defcd727/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxIiwiYmFuIjoyMTg4NjQ4LCJhbXAiOmZhbHNlfQ%3D%3D" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hsb/5aef57ee.6546fca5.5aef57aa.defcd727/?me_id=2100001&me_adv_id=2188648&t=pict" border="0" style="margin:2px" alt="" title=""></a>',
+    enabled: true,
+  },
+  {
     id: 'rakuten-mobile-base',
     label: '楽天モバイル常設枠',
-    html: '<a href="https://hb.afl.rakuten.co.jp/hsc/5aef5b7d.2fe08628.5aef57aa.defcd727/?link_type=pict&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MjM3Nzg5NSwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener" style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:420px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#BF0000 0%,#E6006B 100%);color:#ffffff;text-decoration:none;box-shadow:0 4px 12px rgba(230,0,107,0.28);word-wrap:break-word;"><span style="text-align:left;"><span style="display:inline-block;font-size:10px;font-weight:700;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:9999px;margin-bottom:4px;color:#ffffff;">楽天モバイル</span><span style="display:block;font-size:13px;font-weight:800;line-height:1.35;color:#ffffff;">Rakuten最強プランをチェック</span><span style="display:block;font-size:11px;opacity:0.92;margin-top:2px;color:#ffffff;">データ無制限・おトクなキャンペーン実施中</span></span><span style="flex-shrink:0;background:#ffffff;color:#BF0000;font-size:11px;font-weight:800;padding:7px 12px;border-radius:9999px;white-space:nowrap;">詳細を見る ›</span></a>',
+    html: '<a href="https://hb.afl.rakuten.co.jp/hsc/5aef5b7d.2fe08628.5aef57aa.defcd727/?link_type=pict&rafst=rmn&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOjEsImJhbiI6MjM3Nzg5NSwiYW1wIjpmYWxzZX0%3D" target="_blank" rel="nofollow sponsored noopener" style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:420px;padding:8px 12px;border-radius:10px;background:linear-gradient(135deg,#BF0000 0%,#E6006B 100%);color:#ffffff;text-decoration:none;box-shadow:0 3px 10px rgba(230,0,107,0.25);word-wrap:break-word;"><span style="text-align:left;min-width:0;"><span style="display:block;font-size:12px;font-weight:800;line-height:1.3;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">楽天モバイル｜Rakuten最強プラン</span><span style="display:block;font-size:10px;opacity:0.93;margin-top:2px;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">データ無制限・おトクなキャンペーン実施中</span></span><span style="flex-shrink:0;background:#ffffff;color:#BF0000;font-size:11px;font-weight:800;padding:5px 11px;border-radius:9999px;white-space:nowrap;">詳細を見る ›</span></a>',
     enabled: true,
   },
 ];

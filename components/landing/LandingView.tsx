@@ -51,7 +51,7 @@ export default function LandingView({
   };
 
   return (
-    <div className="min-h-screen bg-[#0C101C] text-slate-100 flex flex-col font-sans selection:bg-purple-900 selection:text-purple-200 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0C101C] text-slate-100 flex flex-col font-sans selection:bg-purple-900 selection:text-purple-200 relative overflow-hidden pb-28">
       {/* --- ライトモード用：グラデーション水玉アクセント（ソフトで優しい円形グラデーション） --- */}
       <div className="hidden light-dots-layer pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {/* パステルピンク水玉（右上） */}
@@ -218,15 +218,13 @@ export default function LandingView({
         <div className="w-full max-w-2xl mx-auto px-4">
           <RakutenAffiliateSection />
         </div>
-
-        {/* 最下部 楽天アフィリエイトバナー枠（フッターの上） */}
-        <div className="w-full px-4">
-          <RakutenBannerCarousel />
-        </div>
       </main>
 
       {/* 法務フッター */}
       <LegalFooter onOpenLegal={handleOpenLegal} />
+
+      {/* 画面下部常時固定 楽天アフィリエイトバナー枠 */}
+      <RakutenBannerCarousel />
 
       {/* 法務モーダル */}
       <LegalModal

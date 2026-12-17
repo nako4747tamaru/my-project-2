@@ -675,7 +675,7 @@ ${shareUrl}
   ];
 
   return (
-    <div className="min-h-screen bg-[#0C101C] text-slate-100 font-sans pb-16 selection:bg-purple-900 selection:text-purple-200">
+    <div className="min-h-screen bg-[#0C101C] text-slate-100 font-sans pb-28 selection:bg-purple-900 selection:text-purple-200">
       {/* --- ヘッダー / ナビバー --- */}
       <header className="sticky top-0 z-40 bg-[#0C101C]/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-4 py-2.5 sm:py-3">
         <div className="max-w-md mx-auto flex items-center justify-between gap-2">
@@ -1572,12 +1572,13 @@ ${shareUrl}
             </div>
           </div>
         </div>
-        {/* 楽天アフィリエイト 最下部バナー枠（診断結果画面の最下部・フッターの上） */}
-        <RakutenBannerCarousel className="pt-2" />
       </main>
 
       {/* 法務・規約フッター */}
       <LegalFooter onOpenLegal={handleOpenLegal} />
+
+      {/* 画面下部常時固定 楽天アフィリエイトバナー枠 */}
+      <RakutenBannerCarousel />
 
       {/* 法務・規約モーダル */}
       <LegalModal
